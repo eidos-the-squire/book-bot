@@ -1,2 +1,3 @@
-# boob-bot
-Book bot by Boot.dev
+# bookbot
+
+BookBot is my first [Boot.dev](https://www.boot.dev) project!
