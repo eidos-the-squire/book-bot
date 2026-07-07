@@ -3,6 +3,10 @@ def get_book_text(file_path: str) -> str:
         return file.read()
 
 
+def num_of_words(book: str) -> int:
+    return len(book.split())
+
+
 def main() -> None:
     frankenstein_path = "./books/frankenstein.txt"
 
@@ -11,7 +15,7 @@ def main() -> None:
         frankenstein = get_book_text(frankenstein_path)
     except OSError as e:
         print(f"Couldn't open the book: {e}")
-    print(frankenstein)
+    print(f"Found {num_of_words(frankenstein)} total words")
 
 
 if __name__ == '__main__':
