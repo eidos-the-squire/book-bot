@@ -1,4 +1,4 @@
-from stats import num_of_words
+from stats import num_of_words, char_occurrence_dict
 
 
 def get_book_text(file_path: str) -> str:
@@ -15,6 +15,7 @@ def main() -> None:
     except OSError as e:
         print(f"Couldn't open the book: {e}")
     print(f"Found {num_of_words(frankenstein)} total words")
+    print(char_occurrence_dict(frankenstein))
 
 
 if __name__ == '__main__':
