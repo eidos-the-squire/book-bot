@@ -6,16 +6,20 @@ def num_of_words(book: str) -> int:
 
 
 def char_occurrence_dict(book: str) -> dict[str, int]:
-    #def add_char_to_dict(dic: dict[str, int], char: str) -> dict[str, int]:
-    #    if char not in dic:
-    #        dic[char] = 1
-    #    else:
-    #        dic[char] += 1
-    #    return dic
-
     return reduce(
             lambda dic, char:
             dic | {char: 1 if char not in dic else dic[char] + 1},
             book.lower(),
             {}
+        )
+
+
+def sorted_char_list(dic: dict[str, int]) -> list[tuple[str, int]]:
+    return sorted(
+            list(map(
+                lambda char: (char, dic[char]),
+                dic
+            )),
+            key=lambda tpl: tpl[1],
+            reverse=True
         )

@@ -3,5 +3,6 @@
 
 if [[ $1 = '--test' ]]; then
 	python3 -m unittest src/test/*.py
+else
+	python3 src/main/main.py
 fi
-python3 src/main/main.py
