@@ -1,3 +1,4 @@
+import sys
 from stats import num_of_words, char_occurrence_dict, sorted_char_list
 
 
@@ -22,17 +23,21 @@ def print_report(
 
 
 def main() -> None:
-    frankenstein_path = "books/frankenstein.txt"
+    if len(sys.argv) < 2:
+        print("Usage: python3 main.py <path_to_book>")
+        sys.exit(1)
+    book_path = sys.argv[1]
 
-    frankenstein: str = ""
+    book: str = ""
     try:
-        frankenstein = get_book_text(frankenstein_path)
+        book = get_book_text(book_path)
     except OSError as e:
         print(f"Couldn't open the book: {e}")
+        sys.exit(1)
     print_report(
-        frankenstein_path,
-        num_of_words(frankenstein),
-        sorted_char_list(char_occurrence_dict(frankenstein))
+        book_path,
+        num_of_words(book),
+        sorted_char_list(char_occurrence_dict(book))
     )
 
 
