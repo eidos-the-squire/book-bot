@@ -1,10 +1,9 @@
+from stats import num_of_words
+
+
 def get_book_text(file_path: str) -> str:
     with open(file_path) as file:
         return file.read()
-
-
-def num_of_words(book: str) -> int:
-    return len(book.split())
 
 
 def main() -> None:
